@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-09",
+  "checks": [
+    {
+      "name": "clean_chat_and_initial_status",
+      "status": "passed"
+    },
+    {
+      "name": "independent_library_and_keyword_search",
+      "status": "passed"
+    },
+    {
+      "name": "reader_sources_manual_progress_and_resume",
+      "status": "passed"
+    },
+    {
+      "name": "card_to_question_and_actual_context_payload",
+      "status": "passed"
+    },
+    {
+      "name": "answer_matched_reference_card_and_safe_citations",
+      "status": "passed"
+    },
+    {
+      "name": "reference_library_roundtrip_keeps_conversation_and_draft",
+      "status": "passed"
+    },
+    {
+      "name": "new_question_and_old_reply_have_distinct_references",
+      "status": "passed"
+    },
+    {
+      "name": "retrieval_fixtures_and_page_range_validation",
+      "status": "passed"
+    },
+    {
+      "name": "error_retry_abort_and_new_chat_state",
+      "status": "passed"
+    },
+    {
+      "name": "mobile_navigation_view_separation_and_layout",
+      "status": "passed"
+    },
+    {
+      "name": "file_direct_open_and_restored_learning",
+      "status": "passed"
+    },
+    {
+      "name": "evaluation_review_labels_export_and_version_isolation",
+      "status": "passed"
+    },
+    {
+      "name": "no_browser_javascript_errors",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

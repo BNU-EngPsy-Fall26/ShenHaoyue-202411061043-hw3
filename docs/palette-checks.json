@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-09",
+  "palette": {
+    "ochre": "#ca8510",
+    "gold": "#f6b42d",
+    "brown": "#8f5608",
+    "navy": "#0d263f",
+    "chocolate": "#542b0b",
+    "blue": "#154474",
+    "sidebar": "rgb(13, 38, 63)",
+    "send": "rgb(246, 180, 45)",
+    "hero": "linear-gradient(90deg, rgb(13, 38, 63) 0px, rgb(13, 38, 63) 58%, rgba(0, 0, 0, 0) 58%), linear-gradient(0deg, rgb(21, 68, 116) 0px, rgb(21, 68, 116) 33%, rgba(0, 0, 0, 0) 33%), linear-gradient(90deg, rgb(246, 180, 45) 0px, rgb(246, 180, 45) 80%, rgb(202, 133, 16) 80%)"
+  },
+  "card_colors": [
+    {
+      "week": "1",
+      "background": "rgb(246, 180, 45)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "2",
+      "background": "rgb(255, 235, 186)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "3",
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "4",
+      "background": "rgb(21, 68, 116)",
+      "foreground": "rgb(255, 255, 255)"
+    },
+    {
+      "week": "5",
+      "background": "rgb(246, 180, 45)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "6",
+      "background": "rgb(255, 235, 186)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "7",
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(13, 38, 63)"
+    },
+    {
+      "week": "8",
+      "background": "rgb(13, 38, 63)",
+      "foreground": "rgb(255, 255, 255)"
+    },
+    {
+      "week": "9",
+      "background": "rgb(84, 43, 11)",
+      "foreground": "rgb(255, 255, 255)"
+    },
+    {
+      "week": "10",
+      "background": "rgb(255, 235, 186)",
+      "foreground": "rgb(13, 38, 63)"
+    }
+  ],
+  "design": "solid_color_blocks",
+  "photo_or_texture_assets": [],
+  "views": [
+    {
+      "view": "desktop",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "view": "library",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "view": "reader",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "view": "evaluation",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "view": "mobile",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "view": "library-mobile",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "view": "reader-mobile",
+      "width": 390,
+      "scrollWidth": 390
+    }
+  ],
+  "browser_errors": [],
+  "chat_screenshot": {
+    "source_log_id": 743,
+    "mode": "historical_real_response_replay",
+    "additional_api_calls": 0
+  }
+}

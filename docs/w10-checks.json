@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "mode": "isolated_browser_mock_api",
+  "additional_real_api_calls": 0,
+  "checks": [
+    {
+      "name": "ten_week_ui_and_existing_progress_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "w10_topic_chinese_week_and_existing_retrieval",
+      "status": "passed"
+    },
+    {
+      "name": "w10_citation_range_and_missing_week_boundary",
+      "status": "passed"
+    },
+    {
+      "name": "w10_reader_source_binding_and_resume",
+      "status": "passed"
+    },
+    {
+      "name": "w10_chat_payload_related_card_citations_and_export",
+      "status": "passed"
+    },
+    {
+      "name": "unsupported_reader_route_and_all_week_completion",
+      "status": "passed"
+    },
+    {
+      "name": "w10_desktop_mobile_and_direct_file_rendering",
+      "status": "passed"
+    },
+    {
+      "name": "previously_frozen_default_and_evaluation_history_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "no_w10_browser_javascript_errors",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}
