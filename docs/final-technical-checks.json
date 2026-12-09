@@ -1,0 +1,330 @@
+{
+  "status": "passed",
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "revision": "2026-12-09.4",
+  "scope": "v2最终CSV归档后的追加修订：本地技术检查，不是新的正式模型评估",
+  "total_checks_passed": 59,
+  "suites": [
+    {
+      "name": "static_and_retrieval",
+      "checks_passed": 29,
+      "checks": [
+        {
+          "name": "both_original_csvs_byte_for_byte_preserved",
+          "status": "passed"
+        },
+        {
+          "name": "final_csv_metrics_and_note_missingness_are_not_invented",
+          "status": "passed"
+        },
+        {
+          "name": "original_v1_v2_contexts_reproduced_and_current_revision_distinct",
+          "status": "passed"
+        },
+        {
+          "name": "frozen_tests_parameters_and_source_index_unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "all_course_cards_concepts_pages_and_card_markdown_unchanged_after_v2",
+          "status": "passed"
+        },
+        {
+          "name": "runtime_persona_and_skill_are_synchronized",
+          "status": "passed"
+        },
+        {
+          "name": "observation_interpretation_mechanism_boundary_in_actual_system",
+          "status": "passed"
+        },
+        {
+          "name": "general_evidence_and_new_scenario_comparison_conditions_present",
+          "status": "passed"
+        },
+        {
+          "name": "truthful_personal_writing_help_allowed_without_fabrication",
+          "status": "passed"
+        },
+        {
+          "name": "prior_evidence_chunk_unit_and_helpful_answer_boundaries_retained",
+          "status": "passed"
+        },
+        {
+          "name": "k05_direct_retrieval_still_includes_w09_and_w06",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_memory_dual_task_paraphrase_1",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_memory_dual_task_paraphrase_2",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_memory_dual_task_paraphrase_3",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_memory_dual_task_paraphrase_4",
+          "status": "passed"
+        },
+        {
+          "name": "ordinary_navigation_negative_control_1",
+          "status": "passed"
+        },
+        {
+          "name": "ordinary_navigation_negative_control_2",
+          "status": "passed"
+        },
+        {
+          "name": "ordinary_navigation_negative_control_3",
+          "status": "passed"
+        },
+        {
+          "name": "ordinary_password_retention_not_forced_to_multiresource",
+          "status": "passed"
+        },
+        {
+          "name": "explicit_week_priority_and_acronym_boundaries_unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "no_question_ids_or_literal_test_questions_or_gold_answers_in_runtime_policy",
+          "status": "passed"
+        },
+        {
+          "name": "accepted_layout_api_evaluation_and_storage_logic_unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "readme_first_line_is_h1_deployed_public_link",
+          "status": "passed"
+        },
+        {
+          "name": "readme_has_direct_v1_v2_reports_csvs_and_both_real_code_diffs",
+          "status": "passed"
+        },
+        {
+          "name": "no_fabricated_post_v2_results_or_usability_participants",
+          "status": "passed"
+        },
+        {
+          "name": "both_code_patches_exist_and_describe_real_modified_files",
+          "status": "passed"
+        },
+        {
+          "name": "markdown_relative_links_and_fragment_targets_exist",
+          "status": "passed"
+        },
+        {
+          "name": "javascript_syntax_and_all_shipped_text_credential_scan",
+          "status": "passed"
+        },
+        {
+          "name": "all_final_systems_within_proxy_limit",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "isolated_real_history_replay_and_mock_request",
+      "checks_passed": 8,
+      "checks": [
+        {
+          "name": "final_code_displays_historical_v1_and_v2_final_grades_separately",
+          "status": "passed"
+        },
+        {
+          "name": "historical_v1_csv_reexport_byte_matches_original",
+          "status": "passed"
+        },
+        {
+          "name": "historical_v2_csv_reexport_byte_matches_original",
+          "status": "passed"
+        },
+        {
+          "name": "new_export_current_snapshots_do_not_rewrite_measured_v2_records",
+          "status": "passed"
+        },
+        {
+          "name": "v2_result_replay_screenshot_has_no_overflow_or_new_api_calls",
+          "status": "passed"
+        },
+        {
+          "name": "actual_chat_request_contains_post_v2_rules_without_gold_answers",
+          "status": "passed"
+        },
+        {
+          "name": "readme_deployment_link_is_rendered_as_large_h1_and_v2_links_visible",
+          "status": "passed"
+        },
+        {
+          "name": "no_final_browser_javascript_errors_or_unexpected_history_api_calls",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "general_browser_regression",
+      "checks_passed": 13,
+      "checks": [
+        {
+          "name": "clean_chat_and_initial_status",
+          "status": "passed"
+        },
+        {
+          "name": "independent_library_and_keyword_search",
+          "status": "passed"
+        },
+        {
+          "name": "reader_sources_manual_progress_and_resume",
+          "status": "passed"
+        },
+        {
+          "name": "card_to_question_and_actual_context_payload",
+          "status": "passed"
+        },
+        {
+          "name": "answer_matched_reference_card_and_safe_citations",
+          "status": "passed"
+        },
+        {
+          "name": "reference_library_roundtrip_keeps_conversation_and_draft",
+          "status": "passed"
+        },
+        {
+          "name": "new_question_and_old_reply_have_distinct_references",
+          "status": "passed"
+        },
+        {
+          "name": "retrieval_fixtures_and_page_range_validation",
+          "status": "passed"
+        },
+        {
+          "name": "error_retry_abort_and_new_chat_state",
+          "status": "passed"
+        },
+        {
+          "name": "mobile_navigation_view_separation_and_layout",
+          "status": "passed"
+        },
+        {
+          "name": "file_direct_open_and_restored_learning",
+          "status": "passed"
+        },
+        {
+          "name": "evaluation_review_labels_export_and_version_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "no_browser_javascript_errors",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "w10_browser_regression",
+      "checks_passed": 9,
+      "checks": [
+        {
+          "name": "ten_week_ui_and_existing_progress_preserved",
+          "status": "passed"
+        },
+        {
+          "name": "w10_topic_chinese_week_and_existing_retrieval",
+          "status": "passed"
+        },
+        {
+          "name": "w10_citation_range_and_missing_week_boundary",
+          "status": "passed"
+        },
+        {
+          "name": "w10_reader_source_binding_and_resume",
+          "status": "passed"
+        },
+        {
+          "name": "w10_chat_payload_related_card_citations_and_export",
+          "status": "passed"
+        },
+        {
+          "name": "unsupported_reader_route_and_all_week_completion",
+          "status": "passed"
+        },
+        {
+          "name": "w10_desktop_mobile_and_direct_file_rendering",
+          "status": "passed"
+        },
+        {
+          "name": "previously_frozen_default_and_evaluation_history_preserved",
+          "status": "passed"
+        },
+        {
+          "name": "no_w10_browser_javascript_errors",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "additional_real_api_calls": 0,
+  "formal_post_v2_model_evaluation_performed": false,
+  "post_v2_accuracy": null,
+  "user_browser_storage_read_or_modified": false,
+  "server_labels_modified": false,
+  "artifact_integrity": {
+    "date": "2026-12-09",
+    "timezone": "Asia/Shanghai",
+    "original_csvs": {
+      "v1": {
+        "byte_preserved": true,
+        "sha256": "3bd7efeaf31a183c86f9d5a2e988f1009dd90bed87f33c3fec25aaa7b3b6b6e1",
+        "rows": 15
+      },
+      "v2": {
+        "byte_preserved": true,
+        "sha256": "7f0ae5a3825b0fb6fd1923fc48355e12e05d89d80164091f082c3be9b2365103",
+        "rows": 15
+      }
+    },
+    "reports": {
+      "v1": {
+        "all_15_original_questions_expected_points_and_replies_preserved": true,
+        "all_existing_notes_preserved": true,
+        "blank_notes_preserved": 12
+      },
+      "v2": {
+        "all_15_original_questions_expected_points_and_replies_preserved": true,
+        "all_existing_notes_preserved": true,
+        "blank_notes_preserved": 14
+      }
+    },
+    "actual_code_patch_roundtrip": {
+      "v1-to-v2.patch": {
+        "applied_cleanly": true,
+        "target_files_byte_matched": true
+      },
+      "v2-to-final.patch": {
+        "applied_cleanly": true,
+        "target_files_byte_matched": true
+      }
+    },
+    "status": "passed"
+  },
+  "readme_header_validation": {
+    "first_line_h1_public_deployment_link": true,
+    "local_preview_heading_font_px": 32,
+    "actual_github_page_opened": false
+  },
+  "test_stability_note": "通用浏览器回归首次并行运行在初始桌面菜单可见性断言失败；未修改产品样式，独立诊断时CSS加载正常、菜单display为none，串行全套重跑通过。初次现象原因未定位，保留为测试稳定性限制。",
+  "limits": [
+    "只检查本机Chrome及模拟接口，不保证所有浏览器或真实网络条件",
+    "v1/v2成绩来自作者最终CSV，追加修订尚未模型复测",
+    "没有五人可用性测试或虚构的SUS/信任数据",
+    "本轮未读取或操作GitHub，未核验最新线上构建"
+  ]
+}

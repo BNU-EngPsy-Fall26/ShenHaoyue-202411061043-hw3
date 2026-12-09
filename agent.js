@@ -94,7 +94,7 @@
       quiz: '当前模式：自测练习。若用户还未回答且没有要求看解析，只出一道题并等待，不给参考答案；如果用户已作答或明确要解析，则反馈纠错。'
     };
     const overview = C.cards.map(c => `${c.id}：${c.kicker}`).join('；');
-    const system = [C.persona, `# 范围导航\n${overview}。范围为${C.coverage}；未列出的周次尚未提供，不补写其课件内容或页码。`, modes[options.mode] || modes.concept, '# 本轮检索的课程卡（引用必须对应其材料）', ...cards.map(cardText), deep ? C.skill : '', '# 回答校验\n发送前核对，无需输出检查过程：是否直接回答问题；首句与后文是否一致；项目数、组块数、每组块信息量是否混用；是否把两个单独效应擅自推成某种交互方向；例子是否增加无依据的结论。课程引用只能来自本轮已提供的卡片或技能，且须支持邻近主张，不能以同主题页码替代直接依据。条件不足时保留有依据的回答并明确限制，不把整题一概拒绝。自测先等待作答。涉及实验设计时引用已检索W02页面；独立设计建议和理论推断标明身份，不编造数据或改善幅度。'].filter(Boolean).join('\n\n');
+    const system = [C.persona, `# 范围导航\n${overview}。范围为${C.coverage}；未列出的周次尚未提供，不补写其课件内容或页码。`, modes[options.mode] || modes.concept, '# 本轮检索的课程卡（引用必须对应其材料）', ...cards.map(cardText), deep ? C.skill : '', '# 回答校验\n发送前核对，无需输出检查过程：是否直接回答问题；首句与后文是否一致；项目数、组块数、每组块信息量是否混用；是否把两个单独效应擅自推成某种交互方向；观察事实与机制解释是否分开；是否把可能机制写成唯一已证实原因；例子是否增加无依据的结论或省略比较条件。课程引用只能来自本轮已提供的卡片或技能，且须支持邻近主张，不能以同主题页码替代直接依据。条件不足时保留有依据的回答并明确限制，不把整题一概拒绝。自测先等待作答。涉及实验设计时引用已检索W02页面；独立设计建议和理论推断标明身份，不编造数据或改善幅度。'].filter(Boolean).join('\n\n');
     return { system, cards: cards.map(c => c.id), matches: matches.map(r => ({ id: r.card.id, reason: r.reason, hits: r.hits })), deep, fingerprint: signature(system) };
   }
   function parseCitation(week, page) {

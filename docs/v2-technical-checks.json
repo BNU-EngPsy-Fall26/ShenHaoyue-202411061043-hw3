@@ -342,5 +342,8 @@
       "additional_real_api_calls": 0
     }
   ],
-  "total_local_checks_passed": 43
+  "total_local_checks_passed": 43,
+  "record_scope_note": "历史技术检查，对应rev 2026-12-09.3的正式v2运行之前。formal_v2_evaluation_performed=false只表示该技术检查阶段未做正式评估；作者随后提供的最终v2 CSV已另行归档。",
+  "later_final_evaluation_summary": "evaluation-summary.json",
+  "latest_delivery_checks": "final-technical-checks.json"
 }
