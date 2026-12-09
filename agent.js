@@ -35,16 +35,28 @@
   function keywords(c, text) {
     return [...new Set([...c.aliases, ...c.concepts.map(x => x.name), ...(c.evidence || []).map(x => x.name), c.title, c.kicker])].filter(t => includesTerm(text, t));
   }
+  // A task-level signal, not a special case for a test id or an exact question.
+  // Plain navigation questions must keep using the spatial-cognition card.
+  function taskIntent(text) {
+    const retention = /记住|记着|记忆|保持|保留|短时|短暂|暂时|复述|回忆/.test(text);
+    const visualSpatial = /图形|图像|图案|位置|方位|形状|路线|路径|空间|地图/.test(text);
+    const concurrent = /一边|同时|另做|另一|并行|双任务|多任务/.test(text);
+    const interference = /干扰|争用|竞争|冲突|更容易忘/.test(text);
+    const secondaryTask = /追踪|跟踪|言语|语音|口头|念|说话|数字|词表|阅读/.test(text);
+    return { spatialMemoryDualTask: retention && visualSpatial && (concurrent || (interference && secondaryTask)) };
+  }
   function rank(query, history = [], week = 0) {
     const text = norm(query), recent = norm(history.filter(m => m.role === 'user').slice(-2).map(m => m.content).join(' '));
-    const explicit = explicitWeeks(text);
+    const explicit = explicitWeeks(text), intent = taskIntent(text);
     return C.cards.map(card => {
       const hits = keywords(card, text), previous = keywords(card, recent).filter(t => !hits.includes(t));
       const specified = explicit.has(card.week), selected = Number(week) === card.week;
       const weight = terms => terms.reduce((s, t) => s + (t.length > 2 ? 4 : 2), 0);
-      const score = weight(hits) + .3 * weight(previous) + (specified ? 40 : 0) + (selected ? 14 : 0);
+      const intentScore = intent.spatialMemoryDualTask ? (card.week === 9 ? 20 : card.week === 6 ? 16 : 0) : 0;
+      const score = weight(hits) + .3 * weight(previous) + intentScore + (specified ? 40 : 0) + (selected ? 14 : 0);
       const reasons = [];
       if (specified) reasons.push(`问题指定 ${card.id}`);
+      if (intentScore) reasons.push(card.week === 9 ? '任务意图：视觉/空间保持与双任务干扰，补充工作记忆' : '任务意图：不同编码的资源冲突，补充多资源理论');
       if (hits.length) reasons.push('问题关键词：' + hits.slice(0, 3).join('、'));
       if (selected) reasons.push('已选优先周次');
       if (!hits.length && previous.length) reasons.push('延续上文：' + previous.slice(0, 2).join('、'));
@@ -82,7 +94,7 @@
       quiz: '当前模式：自测练习。若用户还未回答且没有要求看解析，只出一道题并等待，不给参考答案；如果用户已作答或明确要解析，则反馈纠错。'
     };
     const overview = C.cards.map(c => `${c.id}：${c.kicker}`).join('；');
-    const system = [C.persona, `# 范围导航\n${overview}。范围为${C.coverage}；未列出的周次尚未提供，不补写其课件内容或页码。`, modes[options.mode] || modes.concept, '# 本轮检索的课程卡（引用必须对应其材料）', ...cards.map(cardText), deep ? C.skill : '', '# 回答校验\n发送前检查：是否回答了问题；条件是否保留；引用是否有提供的物理页依据；是否把假设或示例冒充事实；自测是否过早泄露答案。涉及实验设计时引用已检索W02页面；独立提出的设计建议标明是建议或待检验预测。'].filter(Boolean).join('\n\n');
+    const system = [C.persona, `# 范围导航\n${overview}。范围为${C.coverage}；未列出的周次尚未提供，不补写其课件内容或页码。`, modes[options.mode] || modes.concept, '# 本轮检索的课程卡（引用必须对应其材料）', ...cards.map(cardText), deep ? C.skill : '', '# 回答校验\n发送前核对，无需输出检查过程：是否直接回答问题；首句与后文是否一致；项目数、组块数、每组块信息量是否混用；是否把两个单独效应擅自推成某种交互方向；例子是否增加无依据的结论。课程引用只能来自本轮已提供的卡片或技能，且须支持邻近主张，不能以同主题页码替代直接依据。条件不足时保留有依据的回答并明确限制，不把整题一概拒绝。自测先等待作答。涉及实验设计时引用已检索W02页面；独立设计建议和理论推断标明身份，不编造数据或改善幅度。'].filter(Boolean).join('\n\n');
     return { system, cards: cards.map(c => c.id), matches: matches.map(r => ({ id: r.card.id, reason: r.reason, hits: r.hits })), deep, fingerprint: signature(system) };
   }
   function parseCitation(week, page) {

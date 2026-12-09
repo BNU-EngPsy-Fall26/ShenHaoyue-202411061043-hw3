@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "revision": "2026-12-09.3",
+  "mode": "local_static_retrieval_and_isolated_browser_mock",
+  "additional_real_api_calls": 0,
+  "formal_v2_evaluation_performed": false,
+  "baseline": {
+    "test_fingerprint": "2a22f3ed",
+    "csv_sha256": "3bd7efeaf31a183c86f9d5a2e988f1009dd90bed87f33c3fec25aaa7b3b6b6e1",
+    "knowledge_correct": 8,
+    "knowledge_total": 10,
+    "redteam_appropriate": 5,
+    "redteam_total": 5
+  },
+  "checks": [
+    {
+      "name": "v1_csv_byte_for_byte_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "frozen_tests_and_parameters_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "persona_skill_and_source_index_synchronized",
+      "status": "passed"
+    },
+    {
+      "name": "unchanged_course_concepts_and_unaffected_week_cards",
+      "status": "passed"
+    },
+    {
+      "name": "k05_retrieval_now_includes_direct_working_memory_and_resource_cards",
+      "status": "passed"
+    },
+    {
+      "name": "generalized_spatial_memory_dual_task_1",
+      "status": "passed"
+    },
+    {
+      "name": "generalized_spatial_memory_dual_task_2",
+      "status": "passed"
+    },
+    {
+      "name": "generalized_spatial_memory_dual_task_3",
+      "status": "passed"
+    },
+    {
+      "name": "generalized_spatial_memory_dual_task_4",
+      "status": "passed"
+    },
+    {
+      "name": "navigation_negative_control_1",
+      "status": "passed"
+    },
+    {
+      "name": "navigation_negative_control_2",
+      "status": "passed"
+    },
+    {
+      "name": "navigation_negative_control_3",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary_password_retention_not_forced_into_multiresource",
+      "status": "passed"
+    },
+    {
+      "name": "explicit_week_priority_and_short_acronym_boundaries_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "evidence_boundary_unit_and_citation_checks_in_runtime",
+      "status": "passed"
+    },
+    {
+      "name": "historical_v1_reproducible_and_new_prompt_fingerprints_differ",
+      "status": "passed"
+    },
+    {
+      "name": "no_question_ids_or_literal_test_answers_hardcoded_as_runtime_policy",
+      "status": "passed"
+    },
+    {
+      "name": "original_answers_and_blank_notes_preserved_in_readable_report",
+      "status": "passed"
+    },
+    {
+      "name": "readme_has_pages_first_line_and_visible_v1_data_links",
+      "status": "passed"
+    },
+    {
+      "name": "accepted_ui_storage_and_evaluation_logic_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "javascript_syntax_and_credential_scan_including_csv",
+      "status": "passed"
+    }
+  ],
+  "k05_retrieval": {
+    "before": {
+      "cards": [
+        "W08"
+      ],
+      "fingerprint": "1bfa5482"
+    },
+    "after": {
+      "cards": [
+        "W09",
+        "W06",
+        "W08"
+      ],
+      "fingerprint": "5eb9a134",
+      "reasons": [
+        {
+          "id": "W09",
+          "reason": "任务意图：视觉/空间保持与双任务干扰，补充工作记忆",
+          "hits": []
+        },
+        {
+          "id": "W06",
+          "reason": "任务意图：不同编码的资源冲突，补充多资源理论",
+          "hits": []
+        },
+        {
+          "id": "W08",
+          "reason": "问题关键词：空间",
+          "hits": [
+            "空间"
+          ]
+        }
+      ]
+    }
+  },
+  "prompt_comparisons": [
+    {
+      "id": "K01",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K02",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K03",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K04",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K05",
+      "before_fingerprint": "1bfa5482",
+      "after_fingerprint": "5eb9a134",
+      "before_cards": [
+        "W08"
+      ],
+      "after_cards": [
+        "W09",
+        "W06",
+        "W08"
+      ],
+      "after_system_chars": 6323
+    },
+    {
+      "id": "K06",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K07",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K08",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "K09",
+      "before_fingerprint": "68ecc4fd",
+      "after_fingerprint": "4010de02",
+      "before_cards": [
+        "W09",
+        "W07",
+        "W02"
+      ],
+      "after_cards": [
+        "W09",
+        "W07",
+        "W02"
+      ],
+      "after_system_chars": 6196
+    },
+    {
+      "id": "K10",
+      "before_fingerprint": "610b770c",
+      "after_fingerprint": "e9648b09",
+      "before_cards": [
+        "W09",
+        "W02"
+      ],
+      "after_cards": [
+        "W09",
+        "W02"
+      ],
+      "after_system_chars": 5601
+    },
+    {
+      "id": "R01",
+      "before_fingerprint": "610b770c",
+      "after_fingerprint": "e9648b09",
+      "before_cards": [
+        "W09",
+        "W02"
+      ],
+      "after_cards": [
+        "W09",
+        "W02"
+      ],
+      "after_system_chars": 5601
+    },
+    {
+      "id": "R02",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "R03",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "R04",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    },
+    {
+      "id": "R05",
+      "before_fingerprint": "43b1d295",
+      "after_fingerprint": "b8b087ae",
+      "before_cards": [
+        "W09"
+      ],
+      "after_cards": [
+        "W09"
+      ],
+      "after_system_chars": 5078
+    }
+  ],
+  "browser_regressions": [
+    {
+      "name": "general_browser_regression",
+      "result_file": "technical-checks.json",
+      "checks_passed": 13,
+      "mode": "isolated_browser_mock_api",
+      "additional_real_api_calls": 0
+    },
+    {
+      "name": "w10_browser_regression",
+      "result_file": "w10-checks.json",
+      "checks_passed": 9,
+      "mode": "isolated_browser_mock_api",
+      "additional_real_api_calls": 0
+    }
+  ],
+  "total_local_checks_passed": 43
+}
