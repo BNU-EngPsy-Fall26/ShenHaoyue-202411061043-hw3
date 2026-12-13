@@ -71,7 +71,7 @@
 
 [手机首页](docs/mobile.png) · [独立知识库](docs/library.png) · [手机知识库](docs/library-mobile.png) · [完整知识卡](docs/reader.png) · [手机自测入口](docs/reader-mobile.png)
 
-[回答工具与相关卡](docs/chat.png) · [电脑课件预览](docs/source-desktop.png) · [手机课件预览](docs/source-mobile.png)。对话截图用 2026 年 12 月 8 日保存的真实回答（日志 743）在提交版界面回放，不是新一轮模型评估。
+[回答工具与相关卡](docs/chat.png) · [电脑课件预览](docs/source-desktop.png) · [手机课件预览](docs/source-mobile.png)。
 
 **两个独立学习视图**：电脑从左侧导航切换，手机从左上角红色“菜单”进入。“对话学习”用于提问、案例与自测；“知识库”单独展示十周卡片、搜索和阅读页。直接切换两个视图会保留当前对话、输入草稿与本机 PDF 绑定；从卡片发起提问或自测会填入对应的新问题。
 
