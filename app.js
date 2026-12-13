@@ -2,6 +2,15 @@
   'use strict';
   const $ = id => document.getElementById(id), E = XG.esc;
   const labels = { concept: '概念讲解', case: '案例拆解', quiz: '自测练习' };
+  const modeIcons = { concept: 'BookOpen', case: 'PanelsTopLeft', quiz: 'ListChecks' };
+  const modes = document.querySelector('.mode-tabs');
+  $('nav-icon').innerHTML = fbIcon('Menu');
+  document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = fbIcon(el.dataset.icon); });
+  for (const btn of [$('close-references'),document.querySelector('[data-close="source-dialog"]')]) {
+    btn.innerHTML=fbIcon('X'); btn.title=btn.getAttribute('aria-label');
+  }
+  modes.querySelectorAll('[data-mode]').forEach(b => b.insertAdjacentHTML('afterbegin',fbIcon(modeIcons[b.dataset.mode])));
+  $('chat-form').insertAdjacentHTML('afterbegin','<div id="active-modes"></div>');
   const short = ['导论与设计','研究方法','信号检测论','警报与信息','选择性注意','搜索与多资源','显示设计','空间与态势','工作记忆','工作负荷与多资源'];
   const totalWeeks = COURSE.cards.length;
   const cleanProgress = value => Array.isArray(value) ? [...new Set(value.filter(w => Number.isInteger(w) && COURSE.cards.some(c => c.week === w)))] : [];
@@ -41,12 +50,15 @@
     return state.week ? c.prompts : ['7±2与4±1，究竟在说什么？', '看着屏幕，却没注意到变化，为什么？', 'd′与判断标准，有什么区别？'];
   }
   function drawChatSettings() {
+    const target = state.turns.size ? $('active-modes') : document.querySelector('.learn-box');
+    if (modes.parentElement !== target) target.insertBefore(modes, state.turns.size ? null : $('starter-cards'));
+    $('chat-form').dataset.selected = state.mode;
     $('composer-mode').textContent = labels[state.mode]; $('chat-scope').value = state.week;
     $('scope-pill').textContent = state.week ? `${card(state.week).id} 优先参考` : `自动检索 · 前${totalWeeks}周`;
-    $('learn-heading').textContent = state.turns.size ? '继续把问题想明白。' : '今天，想弄懂什么？';
+    $('question').placeholder = {concept:'你的工程心理学问题……',case:'想分析的设计或生活场景……',quiz:'想练习的知识点，或你的作答……'}[state.mode];
     document.querySelectorAll('[data-mode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.mode === state.mode); b.disabled = state.busy; });
     const texts = prompts();
-    $('starter-cards').innerHTML = texts.map((p,i) => `<button type="button" class="starter-card" data-prompt="${i}" ${state.busy ? 'disabled' : ''}><span class="starter-kicker">${state.week ? card(state.week).id : ['UNDERSTAND','EXPLORE','REFLECT'][i]}</span><h3>${E(p)}</h3><span class="starter-bottom"><span>${labels[state.mode]}</span><span aria-hidden="true">↗</span></span></button>`).join('');
+    $('starter-cards').innerHTML = texts.map((p,i) => `<button type="button" class="starter-card" data-prompt="${i}" ${state.busy ? 'disabled' : ''}><h3>${E(p)}</h3><span class="starter-bottom">${fbIcon('ArrowUpRight')}</span></button>`).join('');
   }
   function drawCollection() {
     const results = Agent.searchCards(state.query).filter(r => state.filter === 'all' || (state.filter === 'reviewed' ? state.progress.includes(r.card.week) : !state.progress.includes(r.card.week)));
@@ -54,6 +66,13 @@
     $('library-result-count').textContent = state.query ? `找到 ${results.length} 张相关卡片` : `${results.length} 张卡片`;
     $('collection-heading').textContent = state.query ? '搜索结果' : state.filter === 'reviewed' ? '已复习的知识卡' : state.filter === 'pending' ? '待复习的知识卡' : '课程知识卡';
     $('library-grid').innerHTML = results.length ? results.map(({card:c,hits}) => `<a class="collection-card" data-week="${c.week}" href="${routeFor(c.week)}"><div class="collection-card-top"><span>${c.id} <span style="letter-spacing:0">/ ${c.week <= 4 ? '建立框架' : c.week <= 8 ? '感知与注意' : c.week === 9 ? '深入专题' : '负荷与协作'}</span></span><span class="card-review-state ${state.progress.includes(c.week) ? 'complete' : ''}">${state.progress.includes(c.week) ? '✓ 已复习' : state.learning.positions[c.week] ? '浏览过' : '待复习'}</span></div><h3>${E(short[c.week - 1])}</h3><p>${E(c.summary)}</p><div class="collection-tags">${(hits.length ? hits.slice(0,3) : c.concepts.slice(0,3).map(x => x.name)).map(t => `<span>${E(t)}</span>`).join('')}</div><div class="collection-card-footer"><span>${c.concepts.length} 个概念 · PDF P${c.span[0]}–${c.span[1]}</span><b aria-hidden="true">↗</b></div></a>`).join('') : '<div class="library-empty"><h3>暂时没有匹配的知识卡</h3><p>试试更短的概念名，或切换到“全部”。</p><button type="button" class="secondary" id="clear-library-search">清除筛选</button></div>';
+    if (state.query.trim()) $('library-grid').querySelectorAll('[data-week]').forEach((el,i) => {
+      const {card:c,concept,matches} = results[i];
+      if (matches?.length) el.querySelector('.collection-tags').innerHTML = matches.slice(0,3).map(t=>`<span>${E(t)}</span>`).join('');
+      if (!concept) return;
+      el.href = routeFor(c.week) + '/c' + concept;
+      el.querySelector('.collection-card-footer span').textContent = '定位到：' + c.concepts[concept-1].name;
+    });
   }
   // Reader buttons know their entry. A model citation only supplies a page range.
   const sourcesByWeek = new Map(COURSE.cards.map(c => [c.week, [
@@ -106,7 +125,11 @@
       $('library-overview').hidden = !!week; $('library-reader').hidden = !week;
       if (week) {
         const position = m[2] ? Number(m[2]) : state.learning.positions[week]?.concept || 0;
-        if (changedReader || !$('library-reader').childElementCount) renderReader(week);
+        if (changedReader || !$('library-reader').childElementCount) {
+          renderReader(week);
+          $('library-reader').querySelector('[data-quiz-week]').insertAdjacentHTML('afterbegin',fbIcon('ListChecks'));
+        }
+        $('library-reader').querySelectorAll('[data-concept-index]').forEach(el=>el.classList.toggle('target-concept',el.dataset.conceptIndex===m[2]));
         state.reader = week; state.learning.lastWeek = week;
         state.learning.positions[week] = { concept: Math.max(1, Math.min(6, position || 1)), viewedAt: new Date().toISOString() }; store('learning',state.learning);
         requestAnimationFrame(() => { if (position > 1 || m[2]) document.getElementById('concept-' + position)?.scrollIntoView({block:'start',behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'}); rememberPosition(); });
@@ -149,18 +172,20 @@
     state.refTurn = turn; state.refWeek = week; drawReferences();
     if (scroll && !$('reference-rail').hidden && innerWidth <= 1050) $('reference-rail').scrollIntoView({behavior:'smooth',block:'start'});
   }
-  function openSource(week, page, end = page, key = '') {
+  function openSource(week, page, end = page, key = '', shownPage = 0) {
     const source = Agent.parseCitation(week,page); if (!source) { toast('这条引用不在当前课件范围内。'); return; }
     const c = card(week), file = source.source, bound = state.files[file.id]; end = Agent.parseCitation(week,end) && Number(end) >= page ? Number(end) : page;
     const entries = resolveSources(c,page,end,key);
     const excerpts = entries.map(x => `<div class="source-excerpt"><b>${entries.length > 1 ? '相关条目' : x.text ? '证据与适用条件' : '对应知识卡'} · ${E(x.name)}</b>${E(x.definition)}</div>`).join('');
-    $('source-dialog-body').innerHTML = `<h2 id="source-dialog-title">${c.id} · PDF 第 ${page}${end !== page ? '–' + end : ''} 页</h2>
-      <div class="source-filename">${E(file.name)}</div>
-      <p>按 PDF 阅读器的物理页码定位，可能与页脚编号不同。${entries.length > 1 ? '此页段涉及多个条目，请结合原文核对。' : '页码提供查阅位置，请对照原文判断回答。'}</p>
-      ${excerpts ? excerpts + '<p>以上为卡片摘要，非原课件逐字摘录。</p>' : '<p>此页段没有对应摘要，请核对原文。</p>'}
-      ${bound ? `<a class="source-open" href="${bound}#page=${Number(page)}" target="_blank" rel="noopener">打开本机课件第 ${Number(page)} 页 ↗</a>` : '<p>可选择自己电脑上的对应课件，随后直接打开该页。文件只在本机浏览器读取，不会上传。</p>'}
-      <label class="file-button">${bound ? '重新选择 PDF' : '选择本机课件'}<input class="sr-only" type="file" accept="application/pdf,.pdf" data-pdf-id="${file.id}" data-week="${week}" data-page="${page}" data-end="${end}" data-source-key="${E(key)}"></label>`;
+    $('source-dialog-title').textContent = `${c.id} · PDF 第 ${page}${end !== page ? '–' + end : ''} 页`;
+    $('source-dialog-body').innerHTML = `<section class="course-preview" id="course-preview" aria-label="课件原页节选"></section>
+      <div class="source-credit">北京师范大学 · 郑先隽《工程心理学》<br>${E(file.name)} · PDF 物理页码</div>
+      ${excerpts ? '<h3>知识卡摘要</h3>' + excerpts : ''}
+      ${bound ? `<a class="source-open" href="${bound}#page=${page}" target="_blank" rel="noopener">打开本机课件第 ${page} 页 ↗</a>` : ''}
+      <div class="source-local"><label class="file-button">${fbIcon('FileText')}${bound ? '重新选择 PDF' : '选择本机 PDF 查看整页'}<input class="sr-only" type="file" accept="application/pdf,.pdf" data-pdf-id="${file.id}" data-week="${week}" data-page="${page}" data-end="${end}" data-source-key="${E(key)}"></label><small>仅本机读取，不上传</small></div>`;
+    CoursePreview.mount($('course-preview'),file,page,end,key,bound,shownPage);
     if (!$('source-dialog').open) { $('source-dialog').showModal(); Feedback.record('citations'); }
+    $('source-dialog').scrollTop = 0;
   }
   function status(kind, text) { $('connection-status').className = 'status ' + kind; $('connection-status').innerHTML = '<i></i>' + E(text); }
   function setBusy(value) {
@@ -193,7 +218,11 @@
       const meta = document.createElement('div'); meta.className = 'reply-meta';
       const remaining = Number.isFinite(r.quota?.calls_left) ? ` · 今日剩余 ${r.quota.calls_left} 次` : '';
       const chips = referenceEntries(turn).map(x => `<button class="reference-chip" data-turn-ref="${turn.id}" data-ref-week="${x.card.week}" type="button">${x.card.id} ${x.citations.length ? '· 引用' : '· 检索'} ↗</button>`).join('');
-      meta.innerHTML = `<span>用时 ${(r.measured_ms/1000).toFixed(1)} 秒${E(remaining)}</span>
+      meta.innerHTML = `<div class="reply-tools">
+          <button type="button" data-copy-reply aria-live="polite">${fbIcon('Copy')}复制回答</button>
+          <button type="button" data-explain title="生成一条可编辑的追问">${fbIcon('Lightbulb')}讲简单些</button>
+          ${turn.mode==='quiz' && card(turn.week) ? `<a href="${routeFor(turn.week)}">${fbIcon('Undo2')}返回 ${card(turn.week).id} 复习</a>` : ''}
+        </div><span>用时 ${(r.measured_ms/1000).toFixed(1)} 秒${E(remaining)}</span>
         ${r.context.notice ? `<span class="reference-reason">${E(r.context.notice)}</span>` : ''}
         ${chips ? `<div class="turn-references"><span>相关知识</span>${chips}</div>` : ''}`;
       body.appendChild(meta); showReferences(turn); status('connected','已连接课程模型');
@@ -203,6 +232,20 @@
       retry.addEventListener('click',() => send(text,turn)); box.appendChild(document.createElement('br')); box.appendChild(retry); body.replaceChildren(box); status('failed','本次请求未完成');
     } finally { state.abort = null; setBusy(false); if (state.view === 'chat') $('question').focus({preventScroll:true}); }
   }
+  async function copyReply(button, text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.innerHTML = fbIcon('Check') + '已复制';
+      clearTimeout(button.restoreLabel);
+      button.restoreLabel = setTimeout(() => { button.innerHTML = fbIcon('Copy') + '复制回答'; },1800);
+    } catch (_) {
+      const dialog = $('reply-copy-dialog'), field = dialog.querySelector('textarea');
+      field.value = text;
+      if (!dialog.open) dialog.showModal();
+      field.focus(); field.select(); field.setSelectionRange(0,text.length);
+    }
+  }
+  $('reply-copy-dialog').addEventListener('close', e => { e.target.querySelector('textarea').value = ''; });
   function reset() {
     if (state.busy) return;
     state.messages = []; state.turns.clear(); state.session = XG.newSession(); state.chatScroll = 0; state.refTurn = null;
@@ -215,6 +258,16 @@
     return '# 心工学习对话\n\n范围：' + COURSE.coverage + ' · 模型版本：' + CONFIG.VERSION + '\n\n' + state.messages.map(m => `## ${m.role === 'user' ? '我' : '心工'}\n\n${m.content}${m.meta ? '\n\n记录编号：' + m.meta.log_id + '；检索卡：' + m.meta.context.cards.join('、') : ''}`).join('\n\n');
   }
   document.addEventListener('click',e => {
+    const tool = e.target.closest('[data-copy-reply],[data-explain]');
+    if (tool) {
+      const turn = state.turns.get(tool.closest('[data-turn-id]').dataset.turnId);
+      if (!turn?.reply) return;
+      if (tool.hasAttribute('data-copy-reply')) return void copyReply(tool,turn.reply);
+      if (state.busy || ($('question').value.trim() && !confirm('用这条追问替换尚未发送的内容？'))) return;
+      state.week = turn.week; state.mode = 'concept'; drawChatSettings();
+      $('question').value = `关于“${turn.question.slice(0,240)}”，请用更简单的话解释，举一个生活例子，保留关键条件和课件出处。`;
+      $('question').focus(); return;
+    }
     if (e.target.closest('.skip-link')) { e.preventDefault(); $('main').focus(); return; }
     const sameRoute = e.target.closest('a[href^="#"]');
     if (sameRoute && sameRoute.getAttribute('href') === location.hash) { e.preventDefault(); applyRoute(); }
@@ -244,7 +297,7 @@
     if (el.matches('[data-pdf-id]')) {
       const file = el.files[0]; if (!file) return;
       if (!/\.pdf$/i.test(file.name)) { toast('请选择 PDF 文件。'); return; }
-      const id = el.dataset.pdfId; if (state.files[id]) URL.revokeObjectURL(state.files[id]); state.files[id] = URL.createObjectURL(file); openSource(Number(el.dataset.week),Number(el.dataset.page),Number(el.dataset.end),el.dataset.sourceKey);
+      const id = el.dataset.pdfId; if (state.files[id]) URL.revokeObjectURL(state.files[id]); state.files[id] = URL.createObjectURL(file); openSource(Number(el.dataset.week),Number(el.dataset.page),Number(el.dataset.end),el.dataset.sourceKey,Number(el.dataset.shownPage));
     }
   });
   $('library-search').addEventListener('input',e => { state.query = e.target.value; drawCollection(); });

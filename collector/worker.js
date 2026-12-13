@@ -2,7 +2,7 @@
    random ADMIN_SECRET in the Worker dashboard, not in this source file. */
 const origin = 'https://bnu-engpsy-fall26.github.io';
 const ids = ['P01','P02','P03','P04','P05'];
-const revision = '2026-12-13.3';
+const revision = '2026-12-13.4';
 const counters = ['starts','switches','searches','questions','citations','quizzes','reviews','resumes','hints'];
 const headers = {
   'Access-Control-Allow-Origin':origin, 'Access-Control-Allow-Methods':'GET, POST, OPTIONS',

@@ -1,0 +1,598 @@
+{
+  "format": "xingong.anonymous-report.v1",
+  "measured_revision": "2026-12-13.3",
+  "report_date": "2026-12-13",
+  "note": "公开统计副本，非原始答卷，不能重新导入。反馈摘要为整理者转述；任务状态来自自报。seconds 为确认用时，measured 为自动计时，单位秒。",
+  "sus_questions": [
+    "我愿意经常使用「心工」。",
+    "我觉得「心工」比实际需要的复杂得多。",
+    "我觉得「心工」很容易使用。",
+    "我觉得需要技术人员的帮助才能使用「心工」。",
+    "我觉得「心工」的各项功能衔接得很好。",
+    "我觉得「心工」有太多前后不一致的地方。",
+    "我认为大多数人都能很快学会使用「心工」。",
+    "我觉得用「心工」操作起来很繁琐。",
+    "我对自己使用「心工」很有信心。",
+    "开始使用「心工」之前，我得先学会很多东西。"
+  ],
+  "event_names": {
+    "starts": "开始操作",
+    "switches": "页面切换",
+    "searches": "搜索",
+    "questions": "提问请求",
+    "citations": "查看引用",
+    "quizzes": "发起自测",
+    "reviews": "勾选复习",
+    "resumes": "继续阅读",
+    "hints": "查看提示"
+  },
+  "summary": {
+    "responses": 6,
+    "devices": {
+      "手机": 1,
+      "电脑": 4,
+      "平板": 1,
+      "其他": 0
+    },
+    "sus_mean": 70.83,
+    "sus_median": 78.75,
+    "trust_mean": 5.83,
+    "trust_median": 6,
+    "distinct_variants": 11,
+    "reported_all_three": 6,
+    "reported_all_independent": 4,
+    "task_categories": [
+      {
+        "title": "知识查找与来源核验",
+        "independent": 5,
+        "assisted": 1,
+        "incomplete": 0,
+        "variants": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "events": {
+          "starts": 9,
+          "switches": 8,
+          "searches": 3,
+          "questions": 3,
+          "citations": 2,
+          "quizzes": 0,
+          "reviews": 0,
+          "resumes": 0,
+          "hints": 0
+        },
+        "timed": 6,
+        "median_seconds": 41
+      },
+      {
+        "title": "AI 对话与实际应用",
+        "independent": 4,
+        "assisted": 2,
+        "incomplete": 0,
+        "variants": [
+          "B1",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "events": {
+          "starts": 8,
+          "switches": 0,
+          "searches": 0,
+          "questions": 8,
+          "citations": 0,
+          "quizzes": 0,
+          "reviews": 0,
+          "resumes": 0,
+          "hints": 0
+        },
+        "timed": 6,
+        "median_seconds": 30
+      },
+      {
+        "title": "自测与学习进度",
+        "independent": 4,
+        "assisted": 2,
+        "incomplete": 0,
+        "variants": [
+          "C1",
+          "C2",
+          "C5"
+        ],
+        "events": {
+          "starts": 6,
+          "switches": 11,
+          "searches": 0,
+          "questions": 16,
+          "citations": 1,
+          "quizzes": 5,
+          "reviews": 1,
+          "resumes": 3,
+          "hints": 0
+        },
+        "timed": 6,
+        "median_seconds": 37
+      }
+    ],
+    "responses_with_event": {
+      "A_citation": 2,
+      "B_two_or_more_requests": 2,
+      "C_quiz": 5,
+      "C_review": 1,
+      "C_resume": 1
+    }
+  },
+  "records": [
+    {
+      "id": "U01",
+      "device": "电脑",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A1",
+          "title": "7±2 和 4±1",
+          "status": "求助后完成",
+          "seconds": 37,
+          "measured": 37,
+          "events": {
+            "starts": 2,
+            "switches": 1,
+            "searches": 0,
+            "questions": 1,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B4",
+          "title": "购物网站的分类",
+          "status": "求助后完成",
+          "seconds": 22,
+          "measured": 22,
+          "events": {
+            "starts": 1,
+            "switches": 0,
+            "searches": 0,
+            "questions": 1,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C5",
+          "title": "W10 自测与续读",
+          "status": "求助后完成",
+          "seconds": 34,
+          "measured": 34,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 0,
+            "questions": 2,
+            "citations": 0,
+            "quizzes": 1,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        5,
+        2,
+        4,
+        3,
+        5,
+        1,
+        4,
+        2,
+        5,
+        2
+      ],
+      "sus_score": 82.5,
+      "trust": 7,
+      "feedback_summary": "课件引用有助于建立信任；希望更快、更准确地找到相关知识点。"
+    },
+    {
+      "id": "U02",
+      "device": "平板",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A2",
+          "title": "虚报和漏报",
+          "status": "独立完成",
+          "seconds": 31,
+          "measured": 31,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 1,
+            "questions": 0,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B5",
+          "title": "在线学习平台",
+          "status": "独立完成",
+          "seconds": 15,
+          "measured": 15,
+          "events": {
+            "starts": 1,
+            "switches": 0,
+            "searches": 0,
+            "questions": 1,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C1",
+          "title": "W09 自测与续读",
+          "status": "独立完成",
+          "seconds": 37,
+          "measured": 37,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 0,
+            "questions": 3,
+            "citations": 0,
+            "quizzes": 1,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        5,
+        1,
+        5,
+        2,
+        5,
+        1,
+        4,
+        1,
+        5,
+        2
+      ],
+      "sus_score": 92.5,
+      "trust": 6,
+      "feedback_summary": "认可回答速度和细节；对现有配色不满意。"
+    },
+    {
+      "id": "U03",
+      "device": "电脑",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A4",
+          "title": "刺激与反应的相容性",
+          "status": "独立完成",
+          "seconds": 45,
+          "measured": 45,
+          "events": {
+            "starts": 1,
+            "switches": 2,
+            "searches": 0,
+            "questions": 2,
+            "citations": 1,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B1",
+          "title": "食堂点餐机",
+          "status": "求助后完成",
+          "seconds": 55,
+          "measured": 55,
+          "events": {
+            "starts": 3,
+            "switches": 0,
+            "searches": 0,
+            "questions": 2,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C2",
+          "title": "W03 自测与续读",
+          "status": "求助后完成",
+          "seconds": 32,
+          "measured": 32,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 0,
+            "questions": 2,
+            "citations": 1,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        3,
+        4,
+        2,
+        5,
+        2,
+        4,
+        2,
+        4,
+        1,
+        5
+      ],
+      "sus_score": 20,
+      "trust": 4,
+      "feedback_summary": "理解和使用有困难，未指明具体卡点；保留低分，操作结果文字信息有限。"
+    },
+    {
+      "id": "U04",
+      "device": "电脑",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A2",
+          "title": "虚报和漏报",
+          "status": "独立完成",
+          "seconds": 59,
+          "measured": 59,
+          "events": {
+            "starts": 2,
+            "switches": 2,
+            "searches": 0,
+            "questions": 0,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B4",
+          "title": "购物网站的分类",
+          "status": "独立完成",
+          "seconds": 138,
+          "measured": 138,
+          "events": {
+            "starts": 1,
+            "switches": 0,
+            "searches": 0,
+            "questions": 2,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C2",
+          "title": "W03 自测与续读",
+          "status": "独立完成",
+          "seconds": 311,
+          "measured": 311,
+          "events": {
+            "starts": 1,
+            "switches": 6,
+            "searches": 0,
+            "questions": 3,
+            "citations": 0,
+            "quizzes": 1,
+            "reviews": 1,
+            "resumes": 3,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        4,
+        2,
+        4,
+        1,
+        3,
+        1,
+        4,
+        2,
+        4,
+        2
+      ],
+      "sus_score": 77.5,
+      "trust": 6,
+      "feedback_summary": "整体体验较好，部分表述读起来拗口。"
+    },
+    {
+      "id": "U05",
+      "device": "电脑",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A2",
+          "title": "虚报和漏报",
+          "status": "独立完成",
+          "seconds": 18,
+          "measured": 18,
+          "events": {
+            "starts": 2,
+            "switches": 1,
+            "searches": 1,
+            "questions": 0,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B1",
+          "title": "食堂点餐机",
+          "status": "独立完成",
+          "seconds": 15,
+          "measured": 15,
+          "events": {
+            "starts": 1,
+            "switches": 0,
+            "searches": 0,
+            "questions": 1,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C2",
+          "title": "W03 自测与续读",
+          "status": "独立完成",
+          "seconds": 38,
+          "measured": 38,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 0,
+            "questions": 3,
+            "citations": 0,
+            "quizzes": 1,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        4,
+        3,
+        4,
+        2,
+        5,
+        1,
+        3,
+        2,
+        4,
+        3
+      ],
+      "sus_score": 72.5,
+      "trust": 6,
+      "feedback_summary": "认可回答的严谨性，未提出具体改动。"
+    },
+    {
+      "id": "U06",
+      "device": "手机",
+      "tasks": [
+        {
+          "category": "A",
+          "variant": "A3",
+          "title": "选择性注意",
+          "status": "独立完成",
+          "seconds": 57,
+          "measured": 57,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 1,
+            "questions": 0,
+            "citations": 1,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "B",
+          "variant": "B3",
+          "title": "地铁换乘指引",
+          "status": "独立完成",
+          "seconds": 38,
+          "measured": 38,
+          "events": {
+            "starts": 1,
+            "switches": 0,
+            "searches": 0,
+            "questions": 1,
+            "citations": 0,
+            "quizzes": 0,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        },
+        {
+          "category": "C",
+          "variant": "C5",
+          "title": "W10 自测与续读",
+          "status": "独立完成",
+          "seconds": 37,
+          "measured": 37,
+          "events": {
+            "starts": 1,
+            "switches": 1,
+            "searches": 0,
+            "questions": 3,
+            "citations": 0,
+            "quizzes": 1,
+            "reviews": 0,
+            "resumes": 0,
+            "hints": 0
+          }
+        }
+      ],
+      "sus_items": [
+        5,
+        2,
+        4,
+        3,
+        5,
+        1,
+        3,
+        2,
+        5,
+        2
+      ],
+      "sus_score": 80,
+      "trust": 6,
+      "feedback_summary": "认可标注来源的做法，希望直接看到对应的课件内容。"
+    }
+  ]
+}

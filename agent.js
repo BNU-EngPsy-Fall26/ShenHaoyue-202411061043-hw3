@@ -8,7 +8,9 @@
     for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0).toString(16).padStart(8, '0');
   };
-  const norm = text => String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const norm = text => String(text || '').normalize('NFKC').toLowerCase()
+    .replace(/d\s*['’‘′]/g,'d′').replace(/(\d)\s*\+\s*\/?\s*-\s*(\d)/g,'$1±$2')
+    .replace(/\s*±\s*/g,'±').replace(/\s+/g, ' ').trim();
   function includesTerm(text, term) {
     const t = norm(term);
     if (!t || (t.length === 1 && !['β', '熵'].includes(t))) return false;
@@ -36,8 +38,8 @@
     2: ['对照组','比较两版','对比两版','如何测量','怎么验证','评价指标','衡量效果','因果关系','速度与准确'],
     3: ['信号侦测','误判率','辨别力','分辨能力','判断标准','报告标准','漏检率','误报率','噪声'],
     4: ['虚警','误报','假警报','不再理会','漏掉罕见目标','警觉下降','精确率','召回率'],
-    5: ['注意分配','分配注意','视而不见','没看见变化','注意力分散','吸引注意','看漏','眼动热图'],
-    6: ['找目标','找东西','找按钮','视觉查找','找得快','颜色突出','特征搜索','反应冲突','干扰效应'],
+    5: ['注意分配','分配注意','视而不见','没看见变化','没注意到','注意力','注意力分散','吸引注意','看漏','眼动热图'],
+    6: ['找目标','找东西','找按钮','视觉查找','找得快','颜色突出','特征搜索','反应冲突','干扰效应','多重资源理论'],
     7: ['看板','仪表盘','数据可视化','展示数据','折线图','柱状图','扇形图','对比数值','图形编码','刺激与反应的相容性','刺激反应相容性','显示相容性'],
     8: ['朝向','车头向上','上北下南','方向感','认路','迷路','转弯方向','情境意识','换乘','指路牌','指示牌','走错方向'],
     9: ['记住','记着','记不住','记不清','回忆','数字广度','即时广度','背数字','背单词','认知负荷','间隔练习','情景缓冲器','外部化'],
@@ -122,12 +124,34 @@
     return chosen;
   }
   function retrieve(query, week = 0, history = []) { return retrieveWithReasons(query, week, history).map(r => r.card); }
+  // Alternate names used in the course; keep page-level search separate from model retrieval.
+  const conceptTerms = {
+    '四种结果':['虚报','漏报','击中','正确拒绝'],
+    '四类注意与眼动':['选择性注意','注意力','分配注意','持续注意','集中注意'],
+    '多资源理论 MRT':['多重资源理论','多重资源','多资源理论'],
+    '相容性与PPR/PMP':['显示相容性','刺激与反应的相容性','刺激反应相容性','运动方向','操作预期'],
+    '七与四的条件':['7±2','4±1','记忆容量','即时广度','米勒','米勒定律','科万'],
+    '四成分模型':['多成分模型','情景缓冲器','语音环路','中央执行系统']
+  };
   function searchCards(query) {
     const text = norm(query);
     if (!text) return C.cards.map(card => ({ card, hits: [], reason: '' }));
-    return rank(text).filter(({card,score}) => score > 0 || [card.title,card.kicker,card.summary,
-      ...card.concepts.flatMap(c=>[c.name,c.definition]),...(card.evidence||[]).flatMap(e=>[e.name,e.text])
-    ].some(field=>includesTerm(norm(field),text)));
+    return rank(text).map(row=>{
+      const c=row.card;
+      const entries=[...c.concepts,...(c.evidence||[])];
+      const hits=[...new Set([text,...row.hits.map(norm)])];
+      const matches=entries.map((entry,i)=>{
+        const name=norm(entry.name),body=norm(entry.definition||entry.text);
+        const terms=conceptTerms[entry.name]||[];
+        const order=name===text?7:terms.some(t=>includesTerm(text,t))?6:includesTerm(name,text)?5:
+          includesTerm(body,text)?4:hits.some(t=>includesTerm(name,t))?3:hits.some(t=>includesTerm(body,t))?1:0;
+        return {entry,i,order};
+      }).filter(x=>x.order).sort((a,b)=>b.order-a.order);
+      const best=matches[0];
+      const matched=row.score>0 || best || [c.title,c.kicker,c.summary].some(field=>includesTerm(norm(field),text));
+      return {...row,matched,concept:best&&best.i<c.concepts.length ? best.i+1 : 0,
+        matches:matches.map(m=>m.entry.name),relevance:row.score+(best?.order||0)*2};
+    }).filter(r=>r.matched).sort((a,b)=>b.relevance-a.relevance);
   }
   function cardText(c) {
     const source = C.sources[c.source];
@@ -137,7 +161,7 @@
     const matches = retrieveWithReasons(query, options.week, options.messages || []), cards = matches.map(r => r.card);
     const deep = cards.some(c => c.week === 9);
     const modes = {
-      concept: '当前模式：概念讲解。先直接回答，再解释条件、例子与易混点。',
+      concept: '当前模式：概念讲解。先用一句日常用语回答，再举一个熟悉的例子；术语首次出现时随即解释，保留必要条件和准确出处。',
       case: '当前模式：案例拆解。按用户目标→理论定位→可检验预测→设计和指标回答。',
       quiz: '当前模式：自测练习。若用户还未回答且没有要求看解析，只出一道题并等待，不给参考答案；如果用户已作答或明确要解析，则反馈纠错。'
     };

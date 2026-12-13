@@ -839,7 +839,7 @@
     "checks": "docs/feedback-fixed-checks.json",
     "local_checks_passed": 41
   },
-  "current_revision": {
+  "random_feedback_revision": {
     "revision": "2026-12-13.3",
     "date": "2026-12-13",
     "previous_revision": "2026-12-13.2",
@@ -850,5 +850,30 @@
     "usability_results_included": false,
     "checks": "docs/feedback-checks.json",
     "local_checks_passed": 49
+  },
+  "current_revision": {
+    "revision": "2026-12-13.4",
+    "date": "2026-12-13",
+    "previous_revision": "2026-12-13.3",
+    "note": "根据六份可用性反馈和作者建议增加课件原页节选、单条复制、简明追问、概念定位、醒目自测和移动菜单。未改变两轮历史模型评分。",
+    "model_retested": false,
+    "accuracy": null,
+    "real_model_requests": 0,
+    "usability_results_included": true,
+    "usability": {
+      "measured_revision": "2026-12-13.3",
+      "responses": 6,
+      "task_records": 18,
+      "reported_independent": 13,
+      "reported_assisted": 5,
+      "reported_incomplete": 0,
+      "sus_mean": 70.83,
+      "trust_mean": 5.83,
+      "human_retest_after_changes": false,
+      "report": "docs/usability-results.md",
+      "anonymous_data": "docs/usability-results.json"
+    },
+    "checks": "docs/usability-checks.json",
+    "local_checks_passed": 60
   }
 }
