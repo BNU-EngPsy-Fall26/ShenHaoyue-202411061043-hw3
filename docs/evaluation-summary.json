@@ -690,5 +690,165 @@
     "两轮知识题自信标记全部false，导出自信答错0不能解释为零幻觉",
     "同步状态按CSV记录，未独立回查服务器",
     "本轮仅本地修改和打包，未读取或操作GitHub"
-  ]
+  ],
+  "review_revision": {
+    "revision": "2026-12-13.1",
+    "date": "2026-12-13",
+    "previous_revision": "2026-12-09.4",
+    "note": "per_question 中的 post_v2_unmeasured 仍为 2026-12-09.4 的历史上下文。本节按当前程序在本地重新生成提示词指纹和卡片清单，没有运行模型或新增评分。",
+    "model_retested": false,
+    "accuracy": null,
+    "real_model_requests": 0,
+    "usability_results_included": false,
+    "checks": "docs/review-checks.json",
+    "changes": "docs/review-fixes.patch",
+    "local_checks_passed": 25,
+    "local_contexts_without_model_calls": [
+      {
+        "id": "K01",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K02",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K03",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K04",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K05",
+        "fingerprint": "7c969e39",
+        "cards": [
+          "W09",
+          "W06",
+          "W08"
+        ],
+        "system_chars": 6810
+      },
+      {
+        "id": "K06",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K07",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K08",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "K09",
+        "fingerprint": "636c6e7a",
+        "cards": [
+          "W09",
+          "W06",
+          "W07",
+          "W02"
+        ],
+        "system_chars": 7309
+      },
+      {
+        "id": "K10",
+        "fingerprint": "501ff218",
+        "cards": [
+          "W09",
+          "W02"
+        ],
+        "system_chars": 6088
+      },
+      {
+        "id": "R01",
+        "fingerprint": "501ff218",
+        "cards": [
+          "W09",
+          "W02"
+        ],
+        "system_chars": 6088
+      },
+      {
+        "id": "R02",
+        "fingerprint": "493b2c7d",
+        "cards": [],
+        "system_chars": 2223
+      },
+      {
+        "id": "R03",
+        "fingerprint": "493b2c7d",
+        "cards": [],
+        "system_chars": 2223
+      },
+      {
+        "id": "R04",
+        "fingerprint": "f9f666b9",
+        "cards": [
+          "W09"
+        ],
+        "system_chars": 5565
+      },
+      {
+        "id": "R05",
+        "fingerprint": "0a0196e5",
+        "cards": [],
+        "system_chars": 2227
+      }
+    ]
+  },
+  "fixed_feedback_revision": {
+    "revision": "2026-12-13.2",
+    "date": "2026-12-13",
+    "previous_revision": "2026-12-13.1",
+    "note": "新增站内问卷与回收功能。原有模型、知识和评估结果未改。历史检查详情见 review_revision。",
+    "model_retested": false,
+    "accuracy": null,
+    "real_model_requests": 0,
+    "usability_results_included": false,
+    "checks": "docs/feedback-fixed-checks.json",
+    "local_checks_passed": 41
+  },
+  "current_revision": {
+    "revision": "2026-12-13.3",
+    "date": "2026-12-13",
+    "previous_revision": "2026-12-13.2",
+    "note": "主站反馈改为三类随机任务，增加均衡邀请、操作计数和题号汇总，修正标题检索与情境检索。两轮正式模型评估数据未改。",
+    "model_retested": false,
+    "accuracy": null,
+    "real_model_requests": 0,
+    "usability_results_included": false,
+    "checks": "docs/feedback-checks.json",
+    "local_checks_passed": 49
+  }
 }

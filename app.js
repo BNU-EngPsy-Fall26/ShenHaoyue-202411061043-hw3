@@ -55,8 +55,21 @@
     $('collection-heading').textContent = state.query ? '搜索结果' : state.filter === 'reviewed' ? '已复习的知识卡' : state.filter === 'pending' ? '待复习的知识卡' : '课程知识卡';
     $('library-grid').innerHTML = results.length ? results.map(({card:c,hits}) => `<a class="collection-card" data-week="${c.week}" href="${routeFor(c.week)}"><div class="collection-card-top"><span>${c.id} <span style="letter-spacing:0">/ ${c.week <= 4 ? '建立框架' : c.week <= 8 ? '感知与注意' : c.week === 9 ? '深入专题' : '负荷与协作'}</span></span><span class="card-review-state ${state.progress.includes(c.week) ? 'complete' : ''}">${state.progress.includes(c.week) ? '✓ 已复习' : state.learning.positions[c.week] ? '浏览过' : '待复习'}</span></div><h3>${E(short[c.week - 1])}</h3><p>${E(c.summary)}</p><div class="collection-tags">${(hits.length ? hits.slice(0,3) : c.concepts.slice(0,3).map(x => x.name)).map(t => `<span>${E(t)}</span>`).join('')}</div><div class="collection-card-footer"><span>${c.concepts.length} 个概念 · PDF P${c.span[0]}–${c.span[1]}</span><b aria-hidden="true">↗</b></div></a>`).join('') : '<div class="library-empty"><h3>暂时没有匹配的知识卡</h3><p>试试更短的概念名，或切换到“全部”。</p><button type="button" class="secondary" id="clear-library-search">清除筛选</button></div>';
   }
+  // Reader buttons know their entry. A model citation only supplies a page range.
+  const sourcesByWeek = new Map(COURSE.cards.map(c => [c.week, [
+    ...c.concepts.map((x,i) => ({ ...x, key: `${c.id}-c${i+1}` })),
+    ...(c.evidence || []).map((x,i) => ({ ...x, key: `${c.id}-e${i+1}`, definition: x.text }))
+  ]]));
+  function resolveSources(c, start, end, key) {
+    const entries = sourcesByWeek.get(c.week);
+    const exact = entries.filter(x => x.pages[0] === start && x.pages[1] === end);
+    const origin = exact.find(x => x.key === key);
+    if (origin) return [origin];
+    return exact.length ? exact : entries.filter(x => x.pages[0] <= end && x.pages[1] >= start);
+  }
   function citation(c, pages) {
-    return `<button type="button" class="citation" data-source-week="${c.week}" data-source-page="${pages[0]}" data-source-end="${pages[1]}">【${c.id}·P${pages[0]}${pages[1] === pages[0] ? '' : '–' + pages[1]}】</button>`;
+    const origin = sourcesByWeek.get(c.week).find(x => x.pages === pages);
+    return `<button type="button" class="citation" data-source-week="${c.week}" data-source-page="${pages[0]}" data-source-end="${pages[1]}" data-source-key="${origin?.key || ''}">【${c.id}·P${pages[0]}${pages[1] === pages[0] ? '' : '–' + pages[1]}】</button>`;
   }
   function renderReader(week) {
     const c = card(week); if (!c) return;
@@ -78,13 +91,17 @@
     clearTimeout(positionTimer); if (state.view === 'chat') state.chatScroll = scrollY; else rememberPosition();
     const m = location.hash.match(/^#library(?:\/w(\d{1,2}))?(?:\/c([1-6]))?$/i);
     const requestedWeek = m ? Number(m[1] || 0) : 0;
-    const view = m && (!requestedWeek || card(requestedWeek)) ? 'library' : 'chat', week = view === 'library' ? requestedWeek : 0, changedReader = state.reader !== week;
+    const view = /^#feedback(?:\/|$)/i.test(location.hash) ? 'feedback' : m && (!requestedWeek || card(requestedWeek)) ? 'library' : 'chat';
+    const week = view === 'library' ? requestedWeek : 0, changedReader = state.reader !== week;
     state.view = view;
     $('chat-view').hidden = view !== 'chat'; $('library-view').hidden = view !== 'library';
-    $('connection-status').hidden = view !== 'chat'; $('export-chat').hidden = view !== 'chat'; $('library-top-label').hidden = view === 'chat';
-    $('breadcrumb-view').textContent = view === 'chat' ? '对话学习' : week ? `知识库 · ${card(week).id}` : '知识库';
+    $('connection-status').hidden = view !== 'chat'; $('export-chat').hidden = view !== 'chat'; $('library-top-label').hidden = view !== 'library';
+    $('feedback-view').hidden = view !== 'feedback'; $('fb-switch').hidden = view !== 'feedback';
+    $('export-chat').parentElement.hidden = view === 'feedback';
+    $('breadcrumb-view').textContent = view === 'feedback' ? '可用性反馈' : view === 'chat' ? '对话学习' : week ? `知识库 · ${card(week).id}` : '知识库';
     document.querySelectorAll('[data-route]').forEach(a => { const active = a.dataset.route === view; a.classList.toggle('active', active); if (active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     closeNav();
+    Feedback.route(view, toast);
     if (view === 'library') {
       $('library-overview').hidden = !!week; $('library-reader').hidden = !week;
       if (week) {
@@ -94,7 +111,10 @@
         state.learning.positions[week] = { concept: Math.max(1, Math.min(6, position || 1)), viewedAt: new Date().toISOString() }; store('learning',state.learning);
         requestAnimationFrame(() => { if (position > 1 || m[2]) document.getElementById('concept-' + position)?.scrollIntoView({block:'start',behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'}); rememberPosition(); });
       } else { state.reader = 0; drawCollection(); window.scrollTo({top:0,behavior:'instant'}); }
-    } else { state.reader = 0; requestAnimationFrame(() => window.scrollTo({top:state.chatScroll,behavior:'instant'})); }
+    } else {
+      state.reader = 0;
+      if (view === 'chat') requestAnimationFrame(() => window.scrollTo({top:state.chatScroll,behavior:'instant'}));
+    }
     drawProgress();
   }
   function navigate(hash) { if (location.hash === hash) applyRoute(); else location.hash = hash; }
@@ -111,24 +131,36 @@
   function drawReferences() {
     const turn = state.refTurn; if (!turn?.context) return;
     const entries = referenceEntries(turn), active = entries.find(x => x.card.week === state.refWeek) || entries[0];
-    if (!active) return;
+    if (!active) {
+      $('reference-body').replaceChildren(); $('reference-rail').hidden = true;
+      $('chat-workspace').classList.remove('with-references');
+      return;
+    }
     state.refWeek = active.card.week; const c = active.card;
-    let concepts = c.concepts.filter(x => active.citations.some(p => x.pages[0] <= p.end && x.pages[1] >= p.page));
-    if (!concepts.length) concepts = c.concepts.filter(x => active.match?.hits.some(t => x.name.includes(t) || t.includes(x.name)));
-    if (!concepts.length) concepts = c.concepts;
+    let concepts = [...new Set(active.citations.flatMap(p => resolveSources(c,p.page,p.end)))];
+    if (!active.citations.length) {
+      concepts = sourcesByWeek.get(c.week).filter(x => active.match?.hits.some(t => x.name.includes(t) || t.includes(x.name)));
+      if (!concepts.length) concepts = c.concepts;
+    }
     $('reference-body').innerHTML = `<p class="reference-query" title="${E(turn.question)}">提问：${E(turn.question)}</p><div class="reference-tabs" role="group" aria-label="本次相关知识卡">${entries.map(r => `<button type="button" data-ref-week="${r.card.week}" aria-pressed="${r.card.week === c.week}">${r.card.id}${r.citations.length ? ' · 引用' : ''}</button>`).join('')}</div>${!turn.citations.length ? '<p class="reference-no-citation">回答未给出可校验页码。以下仅为本轮检索参考。</p>' : ''}<article class="reference-card"><div class="ref-card-top"><span>${c.id} · ${active.citations.length ? '回答引用' : '检索参考'}</span>${active.citations.length ? '<span class="cited-badge">有页码</span>' : ''}</div><h3>${E(short[c.week - 1])}</h3><p class="card-summary">${E(c.summary)}</p><div class="reference-reason">${E(active.match?.reason || '来自回答中的引用；本轮未检索此卡，请特别核对。')}</div><ul class="reference-concepts">${concepts.slice(0,2).map(x => `<li><strong>${E(x.name)}</strong>${E(x.definition)}</li>`).join('')}</ul><div class="reference-pages"><span>${active.citations.length ? '回答页码' : '卡片依据'}</span>${(active.citations.length ? active.citations.slice(0,3).map(x => [x.page,x.end]) : concepts.slice(0,2).map(x => x.pages)).map(p => citation(c,p)).join('')}</div><a class="reference-open" href="${routeFor(c.week)}"><span>查看完整知识卡</span><span aria-hidden="true">↗</span></a></article>`;
     $('reference-rail').hidden = false; $('chat-workspace').classList.add('with-references');
   }
   function showReferences(turn, week = 0, scroll = false) {
     state.refTurn = turn; state.refWeek = week; drawReferences();
-    if (scroll && innerWidth <= 1050) $('reference-rail').scrollIntoView({behavior:'smooth',block:'start'});
+    if (scroll && !$('reference-rail').hidden && innerWidth <= 1050) $('reference-rail').scrollIntoView({behavior:'smooth',block:'start'});
   }
-  function openSource(week, page, end = page) {
+  function openSource(week, page, end = page, key = '') {
     const source = Agent.parseCitation(week,page); if (!source) { toast('这条引用不在当前课件范围内。'); return; }
     const c = card(week), file = source.source, bound = state.files[file.id]; end = Agent.parseCitation(week,end) && Number(end) >= page ? Number(end) : page;
-    const concept = c.concepts.find(x => x.pages[0] <= end && x.pages[1] >= page);
-    $('source-dialog-body').innerHTML = `<h2 id="source-dialog-title">${c.id} · PDF 第 ${page}${end !== page ? '–' + end : ''} 页</h2><div class="source-filename">${E(file.name)}</div><p>按 PDF 阅读器的物理页码定位，可能与页脚编号不同。页码提供查阅位置，请对照原文判断回答。</p>${concept ? `<div class="source-excerpt"><b>对应知识卡 · ${E(concept.name)}</b>${E(concept.definition)}<small>以上为卡片摘要，非原课件逐字摘录。</small></div>` : ''}${bound ? `<a class="source-open" href="${bound}#page=${Number(page)}" target="_blank" rel="noopener">打开本机课件第 ${Number(page)} 页 ↗</a>` : '<p>可选择自己电脑上的对应课件，随后直接打开该页。文件只在本机浏览器读取，不会上传。</p>'}<label class="file-button">${bound ? '重新选择 PDF' : '选择本机课件'}<input class="sr-only" type="file" accept="application/pdf,.pdf" data-pdf-id="${file.id}" data-week="${week}" data-page="${page}" data-end="${end}"></label>`;
-    if (!$('source-dialog').open) $('source-dialog').showModal();
+    const entries = resolveSources(c,page,end,key);
+    const excerpts = entries.map(x => `<div class="source-excerpt"><b>${entries.length > 1 ? '相关条目' : x.text ? '证据与适用条件' : '对应知识卡'} · ${E(x.name)}</b>${E(x.definition)}</div>`).join('');
+    $('source-dialog-body').innerHTML = `<h2 id="source-dialog-title">${c.id} · PDF 第 ${page}${end !== page ? '–' + end : ''} 页</h2>
+      <div class="source-filename">${E(file.name)}</div>
+      <p>按 PDF 阅读器的物理页码定位，可能与页脚编号不同。${entries.length > 1 ? '此页段涉及多个条目，请结合原文核对。' : '页码提供查阅位置，请对照原文判断回答。'}</p>
+      ${excerpts ? excerpts + '<p>以上为卡片摘要，非原课件逐字摘录。</p>' : '<p>此页段没有对应摘要，请核对原文。</p>'}
+      ${bound ? `<a class="source-open" href="${bound}#page=${Number(page)}" target="_blank" rel="noopener">打开本机课件第 ${Number(page)} 页 ↗</a>` : '<p>可选择自己电脑上的对应课件，随后直接打开该页。文件只在本机浏览器读取，不会上传。</p>'}
+      <label class="file-button">${bound ? '重新选择 PDF' : '选择本机课件'}<input class="sr-only" type="file" accept="application/pdf,.pdf" data-pdf-id="${file.id}" data-week="${week}" data-page="${page}" data-end="${end}" data-source-key="${E(key)}"></label>`;
+    if (!$('source-dialog').open) { $('source-dialog').showModal(); Feedback.record('citations'); }
   }
   function status(kind, text) { $('connection-status').className = 'status ' + kind; $('connection-status').innerHTML = '<i></i>' + E(text); }
   function setBusy(value) {
@@ -153,13 +185,17 @@
     if (state.view === 'chat') turn.element.scrollIntoView({behavior:'smooth',block:'nearest'});
     state.abort = new AbortController();
     try {
+      Feedback.record('questions');
       const r = await XG.askAgent([...turn.history,{role:'user',content:text}],{session:state.session,mode:turn.mode,week:turn.week,signal:state.abort.signal});
       Object.assign(turn,{context:r.context,reply:r.reply,citations:Agent.extractCitations(r.reply),log_id:r.log_id});
       state.messages.push({role:'user',content:text},{role:'assistant',content:r.reply,meta:{log_id:r.log_id,context:r.context}});
       body.innerHTML = XG.renderReply(r.reply);
       const meta = document.createElement('div'); meta.className = 'reply-meta';
       const remaining = Number.isFinite(r.quota?.calls_left) ? ` · 今日剩余 ${r.quota.calls_left} 次` : '';
-      meta.innerHTML = `<span>用时 ${(r.measured_ms/1000).toFixed(1)} 秒${E(remaining)}</span><div class="turn-references"><span>相关知识</span>${referenceEntries(turn).map(x => `<button class="reference-chip" data-turn-ref="${turn.id}" data-ref-week="${x.card.week}" type="button">${x.card.id} ${x.citations.length ? '· 引用' : '· 检索'} ↗</button>`).join('')}</div>`;
+      const chips = referenceEntries(turn).map(x => `<button class="reference-chip" data-turn-ref="${turn.id}" data-ref-week="${x.card.week}" type="button">${x.card.id} ${x.citations.length ? '· 引用' : '· 检索'} ↗</button>`).join('');
+      meta.innerHTML = `<span>用时 ${(r.measured_ms/1000).toFixed(1)} 秒${E(remaining)}</span>
+        ${r.context.notice ? `<span class="reference-reason">${E(r.context.notice)}</span>` : ''}
+        ${chips ? `<div class="turn-references"><span>相关知识</span>${chips}</div>` : ''}`;
       body.appendChild(meta); showReferences(turn); status('connected','已连接课程模型');
     } catch (err) {
       const box = document.createElement('div'); box.className = 'assistant-error'; box.textContent = err.message;
@@ -170,6 +206,8 @@
   function reset() {
     if (state.busy) return;
     state.messages = []; state.turns.clear(); state.session = XG.newSession(); state.chatScroll = 0; state.refTurn = null;
+    state.week = 0; state.mode = 'concept'; state.refWeek = 0; state.pending = '';
+    $('reference-body').replaceChildren();
     $('chat-log').replaceChildren(); $('reference-rail').hidden = true; $('chat-workspace').classList.remove('with-references'); document.body.classList.remove('has-chat');
     status('','等待首次提问'); $('question').value = ''; drawChatSettings(); navigate('#chat'); $('question').focus({preventScroll:true});
   }
@@ -186,24 +224,31 @@
     const filter = e.target.closest('[data-filter]'); if (filter) { state.filter = filter.dataset.filter; drawCollection(); }
     if (e.target.closest('#clear-library-search')) { state.filter = 'all'; state.query = ''; $('library-search').value = ''; drawCollection(); }
     const ask = e.target.closest('[data-ask-week]'); if (ask) askFromCard(Number(ask.dataset.askWeek));
-    const quiz = e.target.closest('[data-quiz-week]'); if (quiz) askFromCard(Number(quiz.dataset.quizWeek),true);
+    const quiz = e.target.closest('[data-quiz-week]');
+    if (quiz) { const week=Number(quiz.dataset.quizWeek); Feedback.record('quizzes',week); askFromCard(week,true); }
+    if (e.target.closest('#resume-learning,#resume-sidebar')) Feedback.record('resumes',state.learning.lastWeek);
     const rp = e.target.closest('[data-reader-prompt]'); if (rp) { const w = Number(rp.dataset.promptWeek); askFromCard(w,false,card(w).prompts[Number(rp.dataset.readerPrompt)]); }
     const ref = e.target.closest('[data-ref-week]'); if (ref) { const turn = ref.dataset.turnRef ? state.turns.get(ref.dataset.turnRef) : state.refTurn; if (turn) showReferences(turn,Number(ref.dataset.refWeek),!!ref.dataset.turnRef); }
     const cite = e.target.closest('[data-source-week]'); if (cite) {
       const turnEl = cite.closest('[data-turn-id]'); if (turnEl) { const t = state.turns.get(turnEl.dataset.turnId); if (t?.context) showReferences(t,Number(cite.dataset.sourceWeek)); }
-      openSource(Number(cite.dataset.sourceWeek),Number(cite.dataset.sourcePage),Number(cite.dataset.sourceEnd || cite.dataset.sourcePage));
+      openSource(Number(cite.dataset.sourceWeek),Number(cite.dataset.sourcePage),Number(cite.dataset.sourceEnd || cite.dataset.sourcePage),cite.dataset.sourceKey);
     }
   });
   document.addEventListener('change',e => {
     const el = e.target;
-    if (el.matches('[data-review-week]')) { const w = Number(el.dataset.reviewWeek); state.progress = state.progress.filter(x => x !== w); if (el.checked) state.progress.push(w); store('progress',state.progress); drawProgress(); }
+    if (el.matches('[data-review-week]')) {
+      const w = Number(el.dataset.reviewWeek); state.progress = state.progress.filter(x => x !== w);
+      if (el.checked) { state.progress.push(w); Feedback.record('reviews',w); }
+      store('progress',state.progress); drawProgress();
+    }
     if (el.matches('[data-pdf-id]')) {
       const file = el.files[0]; if (!file) return;
       if (!/\.pdf$/i.test(file.name)) { toast('请选择 PDF 文件。'); return; }
-      const id = el.dataset.pdfId; if (state.files[id]) URL.revokeObjectURL(state.files[id]); state.files[id] = URL.createObjectURL(file); openSource(Number(el.dataset.week),Number(el.dataset.page),Number(el.dataset.end));
+      const id = el.dataset.pdfId; if (state.files[id]) URL.revokeObjectURL(state.files[id]); state.files[id] = URL.createObjectURL(file); openSource(Number(el.dataset.week),Number(el.dataset.page),Number(el.dataset.end),el.dataset.sourceKey);
     }
   });
   $('library-search').addEventListener('input',e => { state.query = e.target.value; drawCollection(); });
+  $('library-search').addEventListener('change',e => { if (e.target.value.trim()) Feedback.record('searches'); });
   $('chat-scope').innerHTML += COURSE.cards.map(c => `<option value="${c.week}">${c.id} · ${E(short[c.week - 1])} 优先</option>`).join('');
   $('chat-scope').addEventListener('change',e => { state.week = Number(e.target.value); drawChatSettings(); });
   $('chat-form').addEventListener('submit',e => { e.preventDefault(); send($('question').value); });

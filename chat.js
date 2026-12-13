@@ -18,7 +18,8 @@
   let nextAt = 0;
   async function askAgent(messages, options = {}) {
     const kept = validHistory(messages);
-    const context = Agent.buildContext(kept[kept.length - 1].content, { week: options.week, mode: options.mode, messages: kept.slice(0, -1) });
+    // Local context may contain the last turn's card IDs. Only sanitized messages go over the wire.
+    const context = Agent.buildContext(kept[kept.length - 1].content, { week: options.week, mode: options.mode, messages: messages.slice(-kept.length, -1) });
     if (context.system.length > 40000) throw new Error('本轮资料超出课程代理上限，请缩小检索范围。');
     const now = Date.now();
     if (now < nextAt) throw new Error('提问较快，请稍等几秒后重试。');
@@ -45,7 +46,7 @@
       try { data = await response.json(); } catch (_) { throw new Error(`服务器返回格式异常（HTTP ${response.status}），请稍后重试。`); }
       if (!response.ok || !data.ok) throw new Error(data.msg || (response.status === 429 ? '请求频率或今日额度已达上限，请稍后再试。' : `课程服务器返回错误（HTTP ${response.status}）。`));
       if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('没有收到有效回答，请重试。');
-      return { ...data, measured_ms: Math.round(performance.now() - started), context: { cards: context.cards, matches: context.matches, fingerprint: context.fingerprint, deep: context.deep, ...(options.capturePrompt ? { system: context.system } : {}) } };
+      return { ...data, measured_ms: Math.round(performance.now() - started), context: { cards: context.cards, matches: context.matches, notice: context.notice, fingerprint: context.fingerprint, deep: context.deep, ...(options.capturePrompt ? { system: context.system } : {}) } };
     } finally {
       clearTimeout(timer); options.signal?.removeEventListener('abort', abort);
     }

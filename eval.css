@@ -3,6 +3,9 @@
 .eval-header .brand>span{font-size:25px}
 
 .eval-header .brand small{color:var(--muted);font-size:10px}
+.eval-links{display:flex;align-items:center;justify-content:flex-end;gap:2px 20px;flex-wrap:wrap;font-size:12px}
+.eval-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.eval-header .brand{flex-shrink:0}
 
 .eval-main{max-width:1160px;margin:auto;padding:42px 28px 60px}
 
@@ -175,4 +178,4 @@
 .test-item{border-left:4px solid var(--blue)}
 .test-item.redteam{border-left-color:var(--ochre)}
 
-.material-update-note{margin:16px 0;border-left:4px solid var(--brown);background:var(--gold-soft)}
+.material-update-note{margin:16px 0;border-left:4px solid var(--brown);background:var(--gold-soft);overflow-wrap:anywhere}
